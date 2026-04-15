@@ -3,6 +3,16 @@
 A full-stack food ordering platform built with **FastAPI** (Python 3.12) and **React 19**. The platform supports two distinct user roles — **Customers** who browse and order food, and **Restaurant Owners** who manage listings, menus, and incoming orders.
 
 ---
+## 🚀 Live Deployment
+
+The application is live on Render:
+
+| Service | URL |
+|---|---|
+| **Frontend (React App)** | https://justeats-frontend.onrender.com/login |
+| **Backend API** | https://justeats-api.onrender.com |
+| **Swagger UI** | https://justeats-api.onrender.com/docs |
+| **ReDoc** | https://justeats-api.onrender.com/redoc |
 
 ## Table of Contents
 
