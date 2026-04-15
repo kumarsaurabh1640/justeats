@@ -1,0 +1,45 @@
+databases:
+  - name: justeats_postgres
+    databaseName: justeats_postgres
+    user: justeats_postgres_user
+    plan: free
+
+services:
+  - type: web
+    name: justeats-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: justeats_postgres
+          property: connectionString
+        # Render provides postgresql:// — the app converts it to +asyncpg internally
+        # See: backend/app/core/config.py and backend/alembic/env.py
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "15"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: CORS_ORIGINS
+        value: '["https://justeats-frontend.onrender.com"]'
+
+  - type: web
+    name: justeats-frontend
+    runtime: static
+    rootDir: Frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    plan: free
+    envVars:
+      - key: VITE_API_URL
+        value: https://justeats-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
